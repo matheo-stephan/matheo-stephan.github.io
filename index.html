@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathéo Stephan, ingénieur intelligence artificielle</title>
+<meta name="description" content="Portfolio de Mathéo Stephan, ingénieur IA à la recherche d’un emploi. Systèmes multi-agents, vision par ordinateur, IA générative et santé connectée : posez vos questions au chat.">
+<meta name="theme-color" content="#e6ebe9">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Mathéo Stephan">
+<meta property="og:title" content="Mathéo Stephan, ingénieur intelligence artificielle">
+<meta property="og:description" content="Posez vos questions sur mes projets et mon parcours : un chat y répond, recherche vectorielle à l’appui. À la recherche d’un emploi d’ingénieur IA.">
+<meta property="og:url" content="https://matheo-stephan.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b35c4'/%3E%3Cpath d='M8 23L15 9L24 19' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='8' cy='23' r='3' fill='white'/%3E%3Ccircle cx='24' cy='19' r='3' fill='white'/%3E%3Ccircle cx='15' cy='9' r='4' fill='%23ff6a55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-vue="reseau">
+<canvas id="liquide" aria-hidden="true"></canvas>
+<a class="evite" href="#question">Aller au chat</a>
+
+<main class="appli">
+  <section class="agent" aria-labelledby="nom">
+    <div class="identite">
+      <h1 id="nom" data-t="nom"></h1>
+      <p><span data-t="titre"></span> <strong data-t="statut"></strong></p>
+    </div>
+    <div id="fil" role="log" aria-label="Conversation" tabindex="0"></div>
+    <div id="suggestions" role="group" aria-label="Questions suggérées"></div>
+    <form id="formulaire" autocomplete="off">
+      <label class="cache" for="question">Votre question</label>
+      <input id="question" name="question" type="text" maxlength="200" enterkeyhint="send" placeholder="Demandez-moi quelque chose">
+      <button type="submit">Envoyer</button>
+    </form>
+    <p class="note" id="note"></p>
+  </section>
+
+  <div class="scene">
+    <header>
+      <nav id="nav" aria-label="Vues du portfolio">
+        <a href="#reseau">Réseau</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="pause" type="button" aria-pressed="false">Figer</button>
+    </header>
+
+    <section class="vue" id="vue-reseau" aria-labelledby="t-reseau">
+      <h2 class="cache" id="t-reseau" tabindex="-1">Réseau</h2>
+      <div class="reseau" id="reseau" role="group" aria-label="Projets et expériences, avec leur activation. Chaque nom pose la question correspondante.">
+        <div id="coeur" data-orbe></div>
+      </div>
+      <p class="etat" id="etat"></p>
+    </section>
+
+    <section class="vue" id="vue-projets" aria-labelledby="t-projets" hidden>
+      <div class="entete"><h2 id="t-projets" tabindex="-1">Projets à essayer</h2><p class="legende-schema">Schémas illustratifs</p><div class="boutons" id="modes" role="group" aria-label="Affichage"></div></div>
+      <div id="liste-projets"></div>
+      <div class="choix" id="choix-projets" role="group" aria-label="Choisir un projet"></div>
+    </section>
+
+    <section class="vue" id="vue-parcours" aria-labelledby="t-parcours" hidden>
+      <div class="entete"><h2 id="t-parcours" tabindex="-1">Parcours</h2>
+        <p class="sorte"><span><i></i>Expérience</span><span><i class="formation"></i>Formation</span><span><i class="parallele"></i>CDI étudiant, en parallèle des études</span></p></div>
+      <div id="frise" role="group" aria-label="Frise de 2018 à 2026. Choisir une étape pour la lire."></div>
+      <div class="etape"><div id="etape" aria-live="polite"></div><p id="annee" aria-hidden="true"></p></div>
+      <p class="petit">Les formations sont tracées par année scolaire, de septembre à août.</p>
+    </section>
+
+    <section class="vue" id="vue-competences" aria-labelledby="t-competences" hidden>
+      <div class="entete"><h2 id="t-competences" tabindex="-1">Votre offre, mes compétences</h2></div>
+      <div class="face">
+        <div>
+          <form id="offre">
+            <label for="texte-offre">Collez votre offre d’emploi. Les compétences demandées s’allument, et ce qui manque est affiché aussi.</label>
+            <textarea id="texte-offre" rows="7" maxlength="20000" placeholder="Nous recherchons…"></textarea>
+            <div class="boutons"><button type="submit" class="principal">Comparer</button><button type="button" id="exemple-offre">Essayer avec un exemple</button></div>
+            <p class="petit">Repérage de mots dans votre navigateur. Votre texte n’est ni envoyé ni gardé.</p>
+          </form>
+          <div id="bilan-offre" aria-live="polite" hidden></div>
+        </div>
+        <div id="liste-competences"></div>
+      </div>
+    </section>
+
+    <section class="vue" id="vue-apropos" aria-labelledby="t-apropos" hidden>
+      <div class="matiere" data-orbe></div>
+      <div>
+        <h2 id="t-apropos" tabindex="-1">À propos</h2>
+        <blockquote data-t="accroche"></blockquote>
+        <div id="bio"></div>
+        <h3>Centres d’intérêt</h3>
+        <p id="interets"></p>
+      </div>
+    </section>
+
+    <section class="vue" id="vue-contact" aria-labelledby="t-contact" hidden>
+      <div class="astre" data-orbe></div>
+      <h2 id="t-contact" tabindex="-1">Contact</h2>
+      <p>Un poste d’ingénieur IA à pourvoir ? Écrivez-moi.</p>
+      <p class="adresse"><a id="email"></a></p>
+      <div class="actions">
+        <button id="copier" type="button">Copier l’adresse</button>
+        <a id="linkedin" rel="me noopener">Voir mon LinkedIn</a>
+        <a id="cv" download hidden>Télécharger mon CV</a>
+      </div>
+      <p id="copie" role="status"></p>
+      <p id="pied"></p>
+    </section>
+  </div>
+</main>
+
+<noscript>
+  <p class="sansjs">Mathéo Stephan, ingénieur intelligence artificielle, à la recherche d’un emploi. Ce site a besoin de JavaScript pour s’afficher. Contact : matheo.stephan@outlook.fr, <a href="https://www.linkedin.com/in/matheo-stephan/">LinkedIn</a>.</p>
+</noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
